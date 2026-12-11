@@ -10,9 +10,9 @@ The API rejects executable inputs and arbitrary server filesystem paths. Solver 
 
 Do not put credentials, private datasets, exploit payloads or sensitive logs in a public issue. For a non-sensitive problem, open an issue with the affected version, platform and minimal synthetic reproduction. Redact personal paths and secrets from diagnostics.
 
-GitHub private vulnerability reporting is the intended channel for sensitive reports. It is not currently verified as enabled for this repository. Before public release, the maintainer must enable it and verify that **Security → Report a vulnerability** is available. Once verified, use that private form rather than a public issue.
+For sensitive reports, use **Report a vulnerability** on the [repository security advisories page](https://github.com/Shoto-Todoroki-plusUltra/ajita/security/advisories) when the private reporting form is available.
 
-While the repository is private or the form is unavailable, do not submit sensitive details through a public issue or an unverified address. No alternative private contact or response-time commitment is specified. Enabling and verifying this channel is a mandatory action before public release.
+[GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository) is available for public repositories. If the form is unavailable, keep sensitive details private: do not post them in an issue or send them to an unverified address. No alternative reporting contact or response-time commitment is specified here.
 
 ## Dependency and release safety
 

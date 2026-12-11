@@ -72,7 +72,9 @@ The React interface calls a FastAPI service. The API and CLI share the same doma
 
 ## Limitations
 
-The app is intended for local use, with one active solver worker and explicit size, memory and time limits. It is not an authenticated public service. Worker memory is monitored by polling, so the limits are not hard OS guarantees. Intermittent OR-Tools startup delays have been observed; their cause remains unresolved. Other platforms and remote CI are not yet verified.
+The app is intended for local use, with one active solver worker and explicit size, memory and time limits. It is not an authenticated public service. Worker memory is monitored by polling, so the limits are not hard OS guarantees. Intermittent OR-Tools startup delays have been observed; their cause remains unresolved.
+
+The classical backend and frontend workflow has passed on [GitHub Actions](https://github.com/Shoto-Todoroki-plusUltra/ajita/actions/workflows/checks.yml) using Ubuntu 24.04. Native macOS arm64 remains the primary locally verified environment. This targeted Linux CI result does not establish support across every operating system or hardware architecture. Optional quantum execution and browser verification are separate from that workflow. No QPU hardware execution or quantum advantage has been demonstrated.
 
 The implementation uses established OR-Tools and Qiskit methods. See [attribution and contribution provenance](ATTRIBUTION.md).
 

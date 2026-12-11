@@ -52,7 +52,7 @@ The React/Vite client calls a loopback FastAPI service; API and CLI reuse domain
 | B1 exhaustive / QUBO | ≤65,536 original combinations / ≤16 admissible variables |
 | API | ≤2 MiB JSON, one process/worker, ≤60 s; default 512 MiB sampled worker-RSS request |
 
-These are refusals/guardrails, not scalability promises. The initial target is native macOS arm64/Python 3.12 with separate classical and optional-quantum locks. The historical intermittent 20–30-second OR-Tools startup/tail-latency cause remains unresolved. Other platforms, remote CI, public hosting and QPU hardware are unverified. There is no recurrence, individual sectioning, fleet capacity, CVRP, road data, account system or universal scheduling claim.
+These are refusals/guardrails, not scalability promises. The initial target is native macOS arm64/Python 3.12 with separate classical and optional-quantum locks. The historical intermittent 20–30-second OR-Tools startup/tail-latency cause remains unresolved. The classical backend and frontend workflow has passed on GitHub Actions using Ubuntu 24.04. Native macOS arm64 remains the primary locally verified environment; the Linux CI result does not establish support across all operating systems or hardware architectures. Optional quantum execution and browser verification are separate from this classical workflow. Public hosting is unverified, and no QPU hardware execution or quantum advantage has been demonstrated. There is no recurrence, individual sectioning, fleet capacity, CVRP, road data, account system or universal scheduling claim.
 
 ## Correctness evidence
 
