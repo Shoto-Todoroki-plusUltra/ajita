@@ -1,0 +1,1 @@
+"""Strict portable domain contracts."""
