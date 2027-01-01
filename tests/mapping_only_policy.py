@@ -19,6 +19,8 @@ EXCLUDED = {
 }
 ATTEMPTS = []
 DEFERRED = []
+SELECTED = []
+GUARDED = 0
 
 
 def pytest_addoption(parser):
@@ -33,12 +35,20 @@ def pytest_collection_modifyitems(config, items):
             DEFERRED.append(item.nodeid)
         else:
             selected.append(item)
+    SELECTED.extend(item.nodeid for item in selected)
     items[:] = selected
     config.hook.pytest_deselected(items=deferred)
 
 
 @pytest.fixture(autouse=True)
 def forbid_sampler_execution(monkeypatch):
+    global GUARDED
+    import quantum_workload_studio
+
+    expected = Path(__file__).resolve().parents[1] / "src"
+    assert Path(quantum_workload_studio.__file__).resolve().is_relative_to(expected)
+    GUARDED += 1
+
     def denied(*args, **kwargs):
         ATTEMPTS.append("forbidden sampler or default QAOA worker invocation")
         raise AssertionError("Mapping-only approval forbids sampler/QAOA execution")
@@ -63,6 +73,8 @@ def pytest_sessionfinish(session, exitstatus):
             json.dumps(
                 {
                     "deferred_not_passed": DEFERRED,
+                    "selected_node_ids": SELECTED,
+                    "guarded_tests": GUARDED,
                     "forbidden_call_attempts": ATTEMPTS,
                     "pytest_exitstatus": int(exitstatus),
                     "policy": "No real sampler, optimizer experiment or default QAOA worker execution",

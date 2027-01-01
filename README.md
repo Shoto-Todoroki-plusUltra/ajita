@@ -1,91 +1,99 @@
-# Ajita — Verification-first classical and quantum optimization
+# Ajita
 
-Ajita is a local optimization app for travelling-salesperson problems and classroom timetabling. You can solve an instance, see the route or timetable, and check the result against the original constraints. It also includes QUBO and Ising formulations for exploring how these problems translate to quantum optimization.
+**Verification-first classical and quantum optimization.**
 
-## What it does
+Ajita is local scientific software for small symmetric traveling-salesperson problems
+and classroom timetabling. Classical solvers remain first-class. Optional QUBO/Ising
+representations and bounded CPU quantum-algorithm simulation expose mathematical
+and execution boundaries for inspection. No quantum advantage, scalability or new
+optimization method is established.
 
-- **Routes:** solves symmetric TSP instances with OR-Tools or an exact small-instance solver. Accepts a distance matrix or planar coordinates and draws the resulting tour.
-- **Timetables:** assigns each course to one room and timeslot, respecting room capacity, lecturer conflicts and cohort conflicts. Uses OR-Tools CP-SAT, with an exhaustive solver for tiny examples.
-- **Quantum experiments:** supports optional local Qiskit QAOA for TSP. Reports invalid samples as well as feasible ones, and keeps optimizer status separate from solution quality. Timetabling supports QUBO compilation and verified Ising mapping, **not quantum execution**.
+## Implemented workflows
 
-This is a research prototype. Local simulation runs on a classical CPU; no quantum speedup is claimed. Routes use supplied costs, not roads or traffic data. Timetables use single-slot course events, without recurrence or individual student sectioning.
+- Depot-fixed symmetric TSP: exact small-instance reference and OR-Tools routing,
+  optional position-based QUBO, Ising inspection and an optional local simulation interface.
+- Single-event classroom timetabling: capacity,room,lecturer and cohort constraints,
+  preference costs, bounded enumeration and OR-Tools CP-SAT; optional binary mapping.
+- Finite coefficient/operator verification and original-domain feasibility/objective
+  checking. An infeasible readout never receives an invented original objective.
+- Experimental timetable application: strict B0/B1 fixtures, capability-driven UI,
+  one-use local authorization, independently supervised foreground session,
+  pre-SDK worker acknowledgment, actor journals and partial-evidence accounting.
+  Genuine execution is unavailable by default.
 
-## Architecture
+The Python namespace remains `quantum_workload_studio` for compatibility.
+This is a release candidate, not a production service.
 
-```mermaid
-flowchart LR
- UI[React interface] --> API[FastAPI]
- CLI[Command line] --> S[Shared domain services]
- API --> S
- S --> C[Exact / OR-Tools / CP-SAT]
- S --> Q[Optional QUBO / Ising]
- Q --> T[TSP local simulator]
- C --> V[Original-domain verification]
- T --> V
- V --> R[Validated result and diagnostics]
-```
+## Installation and quickstart
 
-The classical solvers and original-domain validators remain first-class. The binary encoding is optional; low encoded energy is not enough to establish a feasible original solution. See [the technical overview](docs/TECHNICAL_OVERVIEW.md) and [verification specifications](docs/VERIFICATION.md).
-
-## Application
-
-The supplied four-city tour, solved by exact enumeration:
-
-![Four-city TSP with verified cost 4](docs/images/tsp-classical.png)
-
-The two-course timetable, solved by CP-SAT with objective and bound 1:
-
-![Classroom timetable with independently checked assignments](docs/images/b1-timetable.png)
-
-These captures show real local classical solves. Displayed timings are individual observations, not performance guarantees.
-
-## Run locally
-
-The tested environment is an Apple Silicon Mac with Python 3.12, Node **24.22.0** and npm **11.19.1**. No cloud account is needed.
+The primary locally verified environment is native macOS arm64, Python 3.12.13 and
+Node 24.22.0 / npm 11.19.1. Hosted classical CI was previously recorded on Ubuntu
+24.04 for public baseline `5b5a6e49c2509018dca2fe072933cafe1d9f0644`.
+Those hosted results do not verify this uncommitted candidate. Current candidate
+checks are local; a future publication commit must pass its own hosted CI.
+No other platform or optional simulator combination is established.
 
 ```sh
-/opt/homebrew/bin/python3.12 -m venv .venv-api
-.venv-api/bin/python -m pip install --require-hashes -r requirements/api-macos-arm64-py312.lock
-.venv-api/bin/python -m pip install --no-deps --no-build-isolation -e .
-npm ci --prefix frontend
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install --require-hashes -r requirements/api-macos-arm64-py312.lock
+# Build outside the reviewed source tree; in-place packaging leaves egg-info.
+AJITA_BUILD_DIR=$(mktemp -d)
+cp pyproject.toml LICENSE ATTRIBUTION.md "$AJITA_BUILD_DIR/"
+cp -R src "$AJITA_BUILD_DIR/src"
+python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$AJITA_BUILD_DIR/dist" "$AJITA_BUILD_DIR"
+python -m pip install --no-deps "$AJITA_BUILD_DIR"/dist/*.whl
+qws --help
+python -m quantum_workload_studio.timetable_cli --help
+python -m uvicorn quantum_workload_studio.api.app:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Start the API:
+Use a platform-compatible pinned environment; Mac wheel hashes are not Linux hashes.
+A build requires the pinned setuptools version in pyproject.toml. Optional quantum
+dependencies are separately pinned in requirements/api-quantum-macos-arm64-py312.lock.
+Classical imports and ordinary startup do not require Qiskit. Do not install optional
+packages merely to use the classical workflows.
 
 ```sh
-QWS_ENABLE_LOCAL_QUANTUM=0 PYTHONPATH=src .venv-api/bin/python -m uvicorn quantum_workload_studio.api.app:app --host 127.0.0.1 --port 8000 --workers 1
+cd frontend
+npm ci
+npm run dev
 ```
 
-In another terminal:
+Use http://127.0.0.1:5173 with the loopback API. Start with the classical TSP example
+or timetable preset. The experimental selector refers to frozen fixtures, not the
+edited classical JSON instance. See [usage](docs/DEMO.md) and the
+[restricted local execution contract](docs/LOCAL_EXECUTION_CONTRACT.md) before
+considering experimental operation. No runnable authorization is distributed.
 
-```sh
-npm --prefix frontend run dev
-```
+## Verification and evidence
 
-Open **http://127.0.0.1:5173**. Try the four-city preset or switch to Classroom timetable for the two-course example. See [the usage guide](docs/DEMO.md) for a walkthrough and optional simulator setup.
+[Technical overview](docs/TECHNICAL_OVERVIEW.md) describes architecture and interfaces;
+[verification](docs/VERIFICATION.md) describes mathematical and protected tests.
+A normal result, a complete journal, optimizer-reported convergence, original-domain
+feasibility, successful result persistence and an integrity seal are separate facts.
+Partial attempts may retain durable but undelivered or unvalidated receipts.
+Unknown values remain unknown. The best valid objective across the trace is not a
+final-parameter performance measurement; final-parameter resampling is absent.
 
-## How it works
-
-The React interface calls a FastAPI service. The API and CLI share the same domain models and classical solver services. Optional QUBO encoders retain variable order, penalties and offsets so their output can be checked independently. Every decoded candidate is validated against the original problem before it is reported as a feasible solution.
-
-[Technical overview](docs/TECHNICAL_OVERVIEW.md) · [Correctness and limitations](docs/VERIFICATION.md)
+The public source manifest binds reviewed source files. It is a consistency record,
+not a signature or proof that source models match a user's intended problem.
+The exact publication allowlist and exporter avoid copying arbitrary newly added files.
+Do not use a general review archive as a public-release boundary.
 
 ## Limitations
 
-The app is intended for local use, with one active solver worker and explicit size, memory and time limits. It is not an authenticated public service. Worker memory is monitored by polling, so the limits are not hard OS guarantees. Intermittent OR-Tools startup delays have been observed; their cause remains unresolved.
+Models and simulator workloads are deliberately small. CPU statevector simulation
+uses classical hardware. No QPU,provider/cloud execution,quantum speedup,statistical
+algorithm comparison or production-grade process isolation is established.
+Foreground supervision, deadlines and sampled RSS have explicit operating assumptions;
+native parent-death cleanup and arbitrary-failure durability are not guaranteed.
+The historical OR-Tools startup/tail-latency issue remains unresolved.
 
-The classical backend and frontend workflow has passed on [GitHub Actions](https://github.com/Shoto-Todoroki-plusUltra/ajita/actions/workflows/checks.yml) using Ubuntu 24.04. Native macOS arm64 remains the primary locally verified environment. This targeted Linux CI result does not establish support across every operating system or hardware architecture. Optional quantum execution and browser verification are separate from that workflow. No QPU hardware execution or quantum advantage has been demonstrated.
+## License and contribution
 
-The implementation uses established OR-Tools and Qiskit methods. See [attribution and contribution provenance](ATTRIBUTION.md).
-
-## License
-
-[Apache-2.0](LICENSE).
-
-## Reproducibility and contributing
-
-Dependency versions and native Mac hashes are pinned in `requirements/`; the frontend uses `frontend/package-lock.json`. Included mathematical records cover every binary assignment of the four-city fixture and small classroom examples. Recorded evidence is not a claim of general scalability or quantum advantage.
-
-[Usage guide](docs/DEMO.md) · [Correctness specifications](docs/VERIFICATION.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
-
-The public source exporter uses the explicit `publication-files.json` inventory. `scripts/create_review_archive.py` is a general integrity utility, **not** a safe public-release selector. Use `scripts/create_publication_archive.py --output source.zip` for the reviewed publication boundary.
+Apache-2.0; see [LICENSE](LICENSE), [attribution](ATTRIBUTION.md),
+[contributing](CONTRIBUTING.md) and [security guidance](SECURITY.md).
+Preserve upstream notices and cite the actual software revision and dependencies.
+No research DOI is assigned by this candidate. Prerelease package version: `0.2.0rc1` (npm: `0.2.0-rc.1`).
+The proposed tag is `v0.2.0rc1`; no tag or release is implied by this source tree.

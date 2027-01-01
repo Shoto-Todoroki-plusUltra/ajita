@@ -1,1 +1,1 @@
-"""Loopback-only application API."""
+"""Loopback-only optimization application API."""

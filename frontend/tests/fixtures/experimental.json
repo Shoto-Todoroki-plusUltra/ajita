@@ -1,0 +1,144 @@
+{
+  "complete": {
+    "attempt_id": "synthetic-complete",
+    "fixture": "B0",
+    "instance_hash": "423413a6d368b03535dd06bce8ee284021b548df06f3290b1dcac73cc2b72a70",
+    "execution_mode": "synthetic_test",
+    "backend": "synthetic_nonquantum_adapter",
+    "genuine_execution": false,
+    "execution_status": "completed",
+    "evidence_completeness": "complete",
+    "result_persistence": "persisted",
+    "seal_status": "sealed",
+    "result_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "requested_shots_per_evaluation": 4,
+    "maximum_requested_shots": 16,
+    "received_shots": 4,
+    "delivered_shots": 4,
+    "decoded_shots": 4,
+    "feasible_shots": 1,
+    "invalid_shots": 3,
+    "unvalidated_shots": 0,
+    "unresolved_evaluation_ids": [],
+    "unknown_receipt_evaluation_ids": [],
+    "assignment": {
+      "assignments": [
+        {
+          "course_id": "Math",
+          "room_id": "R1",
+          "slot_id": "S1"
+        },
+        {
+          "course_id": "Physics",
+          "room_id": "R1",
+          "slot_id": "S2"
+        }
+      ]
+    },
+    "best_original_objective_across_trace": 1,
+    "exact_reference": 1,
+    "absolute_gap": 0,
+    "optimizer": {
+      "reported_success": false,
+      "reported_status": 3,
+      "convergence_verified": false
+    },
+    "final_parameter_result": null,
+    "cleanup": {
+      "worker_exitcode": 0,
+      "worker_alive_after_cleanup": false,
+      "forced_cleanup": false,
+      "observed_peak_worker_rss_bytes": null,
+      "monitor_unavailable": null
+    },
+    "backend_elapsed_s": 0.002361874999678548,
+    "timing_scope": "attempt allocation, evidence setup and injected adapter execution; excludes fixture/storage-root preparation, projection, final persistence and HTTP latency",
+    "issue": "none"
+  },
+  "worker_only": {
+    "attempt_id": "synthetic-worker_only",
+    "fixture": "B0",
+    "instance_hash": "423413a6d368b03535dd06bce8ee284021b548df06f3290b1dcac73cc2b72a70",
+    "execution_mode": "synthetic_test",
+    "backend": "synthetic_nonquantum_adapter",
+    "genuine_execution": false,
+    "execution_status": "timeout",
+    "evidence_completeness": "partial",
+    "result_persistence": "persisted",
+    "seal_status": "sealed",
+    "result_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "requested_shots_per_evaluation": 4,
+    "maximum_requested_shots": 16,
+    "received_shots": 4,
+    "delivered_shots": 0,
+    "decoded_shots": 0,
+    "feasible_shots": 0,
+    "invalid_shots": 0,
+    "unvalidated_shots": 4,
+    "unresolved_evaluation_ids": [0],
+    "unknown_receipt_evaluation_ids": [],
+    "assignment": null,
+    "best_original_objective_across_trace": null,
+    "exact_reference": 1,
+    "absolute_gap": null,
+    "optimizer": {
+      "reported_success": null,
+      "reported_status": null,
+      "convergence_verified": false
+    },
+    "final_parameter_result": null,
+    "cleanup": {
+      "worker_exitcode": 0,
+      "worker_alive_after_cleanup": false,
+      "forced_cleanup": false,
+      "observed_peak_worker_rss_bytes": null,
+      "monitor_unavailable": null
+    },
+    "backend_elapsed_s": 0.0013057920000392187,
+    "timing_scope": "attempt allocation, evidence setup and injected adapter execution; excludes fixture/storage-root preparation, projection, final persistence and HTTP latency",
+    "issue": "contradictory_evidence"
+  },
+  "lying_objective": {
+    "attempt_id": "synthetic-lying_objective",
+    "fixture": "B0",
+    "instance_hash": "423413a6d368b03535dd06bce8ee284021b548df06f3290b1dcac73cc2b72a70",
+    "execution_mode": "synthetic_test",
+    "backend": "synthetic_nonquantum_adapter",
+    "genuine_execution": false,
+    "execution_status": "evidence_incomplete",
+    "evidence_completeness": "partial",
+    "result_persistence": "persisted",
+    "seal_status": "sealed",
+    "result_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "requested_shots_per_evaluation": 4,
+    "maximum_requested_shots": 16,
+    "received_shots": 4,
+    "delivered_shots": 4,
+    "decoded_shots": 0,
+    "feasible_shots": 0,
+    "invalid_shots": 0,
+    "unvalidated_shots": 4,
+    "unresolved_evaluation_ids": [],
+    "unknown_receipt_evaluation_ids": [],
+    "assignment": null,
+    "best_original_objective_across_trace": null,
+    "exact_reference": 1,
+    "absolute_gap": null,
+    "optimizer": {
+      "reported_success": false,
+      "reported_status": 3,
+      "convergence_verified": false
+    },
+    "final_parameter_result": null,
+    "cleanup": {
+      "worker_exitcode": 0,
+      "worker_alive_after_cleanup": false,
+      "forced_cleanup": false,
+      "observed_peak_worker_rss_bytes": null,
+      "monitor_unavailable": null
+    },
+    "backend_elapsed_s": 0.00193737500012503,
+    "timing_scope": "attempt allocation, evidence setup and injected adapter execution; excludes fixture/storage-root preparation, projection, final persistence and HTTP latency",
+    "issue": "contradictory_evidence"
+  }
+}

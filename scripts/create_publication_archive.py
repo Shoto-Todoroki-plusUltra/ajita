@@ -67,7 +67,7 @@ def validate_inventory(names):
     return names
 
 
-def scan(entries):
+def scan(entries, *, private_terms=()):
     patterns = [
         rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
         rb"(?:ghp_|github_pat_|sk-proj-|xoxb-)[A-Za-z0-9_-]{24,}",
@@ -79,6 +79,8 @@ def scan(entries):
             raise ValueError("publication member exceeds review size limit")
         if name.endswith(".png"):
             continue  # Screenshots require separate pixel/metadata review.
+        if any(term in data for term in private_terms):
+            raise ValueError(f"confidential marker in publication member: {name}")
         if any(re.search(pattern, data) for pattern in patterns):
             raise ValueError(f"confidential marker in publication member: {name}")
 

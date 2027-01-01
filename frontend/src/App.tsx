@@ -596,8 +596,8 @@ function TspApp() {
         </section>
       </div>
       <footer>
-        Symmetric TSP · Local optimization prototype. No cloud hardware or
-        external routing services.
+        Symmetric TSP · Apache-2.0 core · Private experimental candidate. No
+        cloud hardware or external routing services.
       </footer>
     </main>
   );

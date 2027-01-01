@@ -1,0 +1,156 @@
+{
+  "B0": {
+    "instanceHash": "423413a6d368b03535dd06bce8ee284021b548df06f3290b1dcac73cc2b72a70",
+    "fixtureSha256": "6288adbab65a00fd091344e71d80a25a1a326aa7ec21813ba2e0bc6e068a63e2",
+    "instance": {
+      "schema_version": 1,
+      "kind": "timetable",
+      "instance_id": "p3a-b1-B0",
+      "rooms": [
+        {
+          "id": "R1",
+          "capacity": 30
+        }
+      ],
+      "slots": [
+        {
+          "id": "S1",
+          "label": "Monday 09:00",
+          "order": 0
+        },
+        {
+          "id": "S2",
+          "label": "Monday 10:00",
+          "order": 1
+        }
+      ],
+      "lecturer_ids": ["L1"],
+      "cohort_ids": ["G1"],
+      "courses": [
+        {
+          "id": "Math",
+          "lecturer_id": "L1",
+          "cohort_ids": ["G1"],
+          "enrollment": 20
+        },
+        {
+          "id": "Physics",
+          "lecturer_id": "L1",
+          "cohort_ids": ["G1"],
+          "enrollment": 25
+        }
+      ],
+      "preferences": [
+        {
+          "course_id": "Math",
+          "room_id": "R1",
+          "slot_id": "S2",
+          "penalty": 3
+        },
+        {
+          "course_id": "Physics",
+          "room_id": "R1",
+          "slot_id": "S1",
+          "penalty": 2
+        },
+        {
+          "course_id": "Physics",
+          "room_id": "R1",
+          "slot_id": "S2",
+          "penalty": 1
+        }
+      ]
+    }
+  },
+  "B1": {
+    "instanceHash": "59207d0af7d219e1f4f5818ff94d0410b72a11f2cdd7de39c8f3d56f75117aae",
+    "fixtureSha256": "b1139141bdcf8f8c4564a450d1b7eaf34d4879cdd18fdc28fc4a1d5fa1b99eca",
+    "instance": {
+      "schema_version": 1,
+      "kind": "timetable",
+      "instance_id": "p3a-b1-B1",
+      "rooms": [
+        {
+          "id": "R1",
+          "capacity": 30
+        },
+        {
+          "id": "R2",
+          "capacity": 30
+        }
+      ],
+      "slots": [
+        {
+          "id": "S1",
+          "label": "Monday 09:00",
+          "order": 0
+        },
+        {
+          "id": "S2",
+          "label": "Monday 10:00",
+          "order": 1
+        }
+      ],
+      "lecturer_ids": ["L1"],
+      "cohort_ids": ["G1"],
+      "courses": [
+        {
+          "id": "Math",
+          "lecturer_id": "L1",
+          "cohort_ids": ["G1"],
+          "enrollment": 20
+        },
+        {
+          "id": "Physics",
+          "lecturer_id": "L1",
+          "cohort_ids": ["G1"],
+          "enrollment": 25
+        }
+      ],
+      "preferences": [
+        {
+          "course_id": "Math",
+          "room_id": "R1",
+          "slot_id": "S2",
+          "penalty": 3
+        },
+        {
+          "course_id": "Math",
+          "room_id": "R2",
+          "slot_id": "S1",
+          "penalty": 2
+        },
+        {
+          "course_id": "Math",
+          "room_id": "R2",
+          "slot_id": "S2",
+          "penalty": 5
+        },
+        {
+          "course_id": "Physics",
+          "room_id": "R1",
+          "slot_id": "S1",
+          "penalty": 2
+        },
+        {
+          "course_id": "Physics",
+          "room_id": "R1",
+          "slot_id": "S2",
+          "penalty": 1
+        },
+        {
+          "course_id": "Physics",
+          "room_id": "R2",
+          "slot_id": "S1",
+          "penalty": 4
+        },
+        {
+          "course_id": "Physics",
+          "room_id": "R2",
+          "slot_id": "S2",
+          "penalty": 3
+        }
+      ]
+    }
+  }
+}

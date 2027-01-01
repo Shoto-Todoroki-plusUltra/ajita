@@ -4,9 +4,18 @@ from dataclasses import dataclass
 from typing import Literal, Protocol
 
 from quantum_workload_studio.models.tsp import (
-    TspAssignment, TspInstance, ValidationReport, check_hard_constraints, evaluate_original_objective,
+    TspAssignment,
+    TspInstance,
+    ValidationReport,
+    check_hard_constraints,
+    evaluate_original_objective,
 )
-from quantum_workload_studio.qubo.tsp import QuboArtifact, DecodeOutcome, compile_qubo, decode_assignment
+from quantum_workload_studio.qubo.tsp import (
+    DecodeOutcome,
+    QuboArtifact,
+    compile_qubo,
+    decode_assignment,
+)
 
 
 @dataclass(frozen=True)
@@ -17,11 +26,17 @@ class ClassicalModelHandle:
 
 class Problem(Protocol):
     def validate_input(self, data: dict) -> TspInstance: ...
-    def build_classical_model(self, instance: TspInstance, solver_id: str) -> ClassicalModelHandle: ...
+    def build_classical_model(
+        self, instance: TspInstance, solver_id: str
+    ) -> ClassicalModelHandle: ...
     def to_qubo(self, instance: TspInstance) -> QuboArtifact: ...
     def decode_assignment(self, instance: TspInstance, bits: list[int]) -> DecodeOutcome: ...
-    def evaluate_original_objective(self, instance: TspInstance, assignment: TspAssignment) -> float: ...
-    def check_hard_constraints(self, instance: TspInstance, assignment: TspAssignment) -> ValidationReport: ...
+    def evaluate_original_objective(
+        self, instance: TspInstance, assignment: TspAssignment
+    ) -> float: ...
+    def check_hard_constraints(
+        self, instance: TspInstance, assignment: TspAssignment
+    ) -> ValidationReport: ...
     def summarize_instance(self, instance: TspInstance) -> dict: ...
 
 
@@ -40,12 +55,21 @@ class TspProblem:
     def decode_assignment(self, instance: TspInstance, bits: list[int]) -> DecodeOutcome:
         return decode_assignment(instance, bits)
 
-    def evaluate_original_objective(self, instance: TspInstance, assignment: TspAssignment) -> float:
+    def evaluate_original_objective(
+        self, instance: TspInstance, assignment: TspAssignment
+    ) -> float:
         return evaluate_original_objective(instance, assignment)
 
-    def check_hard_constraints(self, instance: TspInstance, assignment: TspAssignment) -> ValidationReport:
+    def check_hard_constraints(
+        self, instance: TspInstance, assignment: TspAssignment
+    ) -> ValidationReport:
         return check_hard_constraints(instance, assignment)
 
     def summarize_instance(self, instance: TspInstance) -> dict:
-        return {"kind": "tsp", "city_count": len(instance.city_ids), "depot_id": instance.depot_id,
-                "distance_unit": instance.distance_unit, "instance_hash": instance.instance_hash()}
+        return {
+            "kind": "tsp",
+            "city_count": len(instance.city_ids),
+            "depot_id": instance.depot_id,
+            "distance_unit": instance.distance_unit,
+            "instance_hash": instance.instance_hash(),
+        }

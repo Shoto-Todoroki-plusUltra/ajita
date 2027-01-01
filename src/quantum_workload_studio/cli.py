@@ -1,4 +1,4 @@
-"""Minimal classical solve/compile/inspect/evidence CLI for checkpoint 1A."""
+"""Classical solve, compile, inspect and finite-evidence command line."""
 
 import argparse
 import json
@@ -21,7 +21,7 @@ from quantum_workload_studio.services.tsp import solve_classical
 
 
 def read_json(path: Path):
-    if path.stat().st_size > 2*1024*1024:
+    if path.stat().st_size > 2 * 1024 * 1024:
         raise ValueError("JSON input exceeds 2 MiB")
 
     def unique(pairs):
@@ -52,7 +52,9 @@ def main(argv=None) -> int:
         sub.add_argument("--output", type=Path, required=command == "evidence")
         if command == "solve":
             sub.add_argument("--method", choices=["classical"], default="classical")
-            sub.add_argument("--solver", choices=["exact_tsp", "ortools_tsp"], default="ortools_tsp")
+            sub.add_argument(
+                "--solver", choices=["exact_tsp", "ortools_tsp"], default="ortools_tsp"
+            )
             sub.add_argument("--scale", type=int, default=1000)
             sub.add_argument("--timeout-s", type=float, default=1.0)
         if command == "compile":
@@ -60,7 +62,9 @@ def main(argv=None) -> int:
             sub.add_argument("--scale", type=float, default=1.0)
         if command == "inspect":
             sub.add_argument("--qubo", type=Path, required=True)
-            sub.add_argument("--bits", required=True, help="MSB-first displayed binary string; rightmost is x0")
+            sub.add_argument(
+                "--bits", required=True, help="MSB-first displayed binary string; rightmost is x0"
+            )
     args = parser.parse_args(argv)
     try:
         problem = TspProblem()
@@ -71,7 +75,9 @@ def main(argv=None) -> int:
             return 0
         if args.command == "solve":
             handle = problem.build_classical_model(instance, args.solver)
-            result = solve_classical(handle.instance, handle.solver_id, scale=args.scale, timeout_s=args.timeout_s)
+            result = solve_classical(
+                handle.instance, handle.solver_id, scale=args.scale, timeout_s=args.timeout_s
+            )
             payload = result.model_dump()
         elif args.command == "compile":
             payload = compile_qubo(instance, penalty=args.penalty, scale=args.scale).model_dump()
@@ -80,8 +86,14 @@ def main(argv=None) -> int:
             verify_artifact(instance, qubo)
             bits = bits_from_display(args.bits, len(qubo.variables))
             decoded = decode_assignment(instance, bits)
-            payload = {"bits_index_order": bits, "energy": qubo.energy(bits), **decoded.model_dump(),
-                       "original_objective": evaluate_original_objective(instance, decoded.assignment) if decoded.assignment else None}
+            payload = {
+                "bits_index_order": bits,
+                "energy": qubo.energy(bits),
+                **decoded.model_dump(),
+                "original_objective": evaluate_original_objective(instance, decoded.assignment)
+                if decoded.assignment
+                else None,
+            }
         if args.output:
             write_json(args.output, payload)
         else:

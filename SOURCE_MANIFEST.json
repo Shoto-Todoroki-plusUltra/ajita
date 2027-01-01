@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "kind": "ajita_public_source",
+  "public_baseline_commit": "5b5a6e49c2509018dca2fe072933cafe1d9f0644",
+  "files": [
+    {
+      "path": ".githooks/pre-commit",
+      "bytes": 114,
+      "sha256": "84f7599cfb1b087f02ae68bec8d3580f5aeeafd1c1efd5470a97eb628a9f48d0"
+    },
+    {
+      "path": ".github/workflows/checks.yml",
+      "bytes": 1393,
+      "sha256": "df7d8930f872a0c3f4c94488b17c0b4f666240ef77525e130346b2bae712ba7f"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 541,
+      "sha256": "abdd8a4136c77b73e4b70e1047e76b523ac6226d0e9bfe7ec55cf25893d0498c"
+    },
+    {
+      "path": "ATTRIBUTION.md",
+      "bytes": 496,
+      "sha256": "8eae49f83674a1096528ce1993040d49565bc7677254d78992572e3075c1de5c"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 591,
+      "sha256": "e27c1d2e36306c40b225e937b5e6e2c55a05473df2be0a2e4c2421fc12692ab3"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5241,
+      "sha256": "172ec90d1cf0d5ddc88c97d7e204e667492e4009d42bf6f4ddd1452a16c5b5cd"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "bytes": 2414,
+      "sha256": "9a6925a4ddfb9b7677063d228f963d184a4f384de98b44cafa9818378f8c4a32"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1864,
+      "sha256": "fd078eedd2f93453703da4367ee7b99d65c7d262e7a66776a60c8cbf1ccd2488"
+    },
+    {
+      "path": "docs/DEMO.md",
+      "bytes": 2022,
+      "sha256": "a24e370241f2d283596c45844c57e9a2b53b434c01f078531a56ad4241aac033"
+    },
+    {
+      "path": "docs/LOCAL_EXECUTION_CONTRACT.md",
+      "bytes": 4827,
+      "sha256": "d1d76e533cebea7c9a21db3dfb11a99b75c48ffa519da3cb0c17800fd38b16b7"
+    },
+    {
+      "path": "docs/TECHNICAL_OVERVIEW.md",
+      "bytes": 2552,
+      "sha256": "3c5ac07689527c86d51774274a87001a33b229d5201169a2fb21b6f302cf42b2"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "bytes": 3359,
+      "sha256": "2dfd20b99ac067d231e21f028430e791af2d477feb905dfacd8cc7779f1cffc6"
+    },
+    {
+      "path": "evidence/mathematics/b1-mathematical-summary.json",
+      "bytes": 1085,
+      "sha256": "874ff22fb39c4eda955e20590b46f6ebddd24ab0dad08b64d65451c3ed87687a"
+    },
+    {
+      "path": "evidence/mathematics/four-city-512.json",
+      "bytes": 647097,
+      "sha256": "eb9b4654be68d1f4881f26aeee717f5dee809638252a02b076ee35bea4bb0705"
+    },
+    {
+      "path": "evidence/mathematics/four-city-routes.json",
+      "bytes": 1954,
+      "sha256": "b9505cbfaa85a257dfe8923893381726758bdc12630c245a3d2237988250cd8f"
+    },
+    {
+      "path": "evidence/mathematics/tsp-operator-512.json",
+      "bytes": 113772,
+      "sha256": "b94a729c83398e8b10fe3939af5cce2cbbe7bf93a714ec33d67b62a198f56040"
+    },
+    {
+      "path": "examples/research_mapping/B0.json",
+      "bytes": 1009,
+      "sha256": "6288adbab65a00fd091344e71d80a25a1a326aa7ec21813ba2e0bc6e068a63e2"
+    },
+    {
+      "path": "examples/research_mapping/B1.json",
+      "bytes": 1487,
+      "sha256": "b1139141bdcf8f8c4564a450d1b7eaf34d4879cdd18fdc28fc4a1d5fa1b99eca"
+    },
+    {
+      "path": "examples/research_mapping/N0.json",
+      "bytes": 607,
+      "sha256": "015b187edf5797708406b57b9e797aff40a709fb3bc93b5b2b08ed56e39afce1"
+    },
+    {
+      "path": "examples/research_mapping/N1.json",
+      "bytes": 1008,
+      "sha256": "2757998244d5167e273fd1041e35e7feba80db8b3c9d51c37bc6e34340f86109"
+    },
+    {
+      "path": "examples/research_mapping/T0.json",
+      "bytes": 493,
+      "sha256": "a9e1420b21d94e072707b4e426d27f8a7a4e7423de86019f6d8a02a008c5b08f"
+    },
+    {
+      "path": "examples/research_mapping/T1.json",
+      "bytes": 493,
+      "sha256": "47d8dfeffc863c558ac8993104be5f6682b912f166758604c4fecd5c7bc53e25"
+    },
+    {
+      "path": "examples/timetable/tiny.json",
+      "bytes": 702,
+      "sha256": "5640b7000c5540b0d738a2451f21f9c9fc58171f3f22a898ea45ffdfcc8efc74"
+    },
+    {
+      "path": "examples/tsp/four_city.json",
+      "bytes": 295,
+      "sha256": "9102d80e81919c501fb6f32e38433af9959acb2a65333b7911b3182ec367ed79"
+    },
+    {
+      "path": "frontend/.npmrc",
+      "bytes": 35,
+      "sha256": "3b88d1057add6f92ec23dc22dd017e312ded13a042deb0ba6f08bad85d936456"
+    },
+    {
+      "path": "frontend/.nvmrc",
+      "bytes": 8,
+      "sha256": "a1c56e968c358e10872d64220b3ae759ffe7feaffc4da95fae425dbcca43fe44"
+    },
+    {
+      "path": "frontend/check-types.mjs",
+      "bytes": 634,
+      "sha256": "e8814637cacd0420ad79e3d354eac508e5b5216e5a469751ca32912be75de591"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 317,
+      "sha256": "73e8dac5fe7c62b889acaf6a35828f4b71dc8743e200ae094326f683aad14e75"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 82012,
+      "sha256": "987840e5658595efa81a30d2b6f4b32ba1a4b306ac719707084aaeeae8cfd89d"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 1184,
+      "sha256": "5d7757c0e4f409797735527c17148470e257cc77a3cafa05e305c2831b3dfddb"
+    },
+    {
+      "path": "frontend/playwright.config.ts",
+      "bytes": 51,
+      "sha256": "f5a0b10b557d981ae5d4d0c32b5fd08cd5cad34241134ac669e627a693fd68c5"
+    },
+    {
+      "path": "frontend/playwright.e22.config.ts",
+      "bytes": 1278,
+      "sha256": "5b9f848501ef374434626b86cdfe15318b0e4d0804fbddee2421be66734410a1"
+    },
+    {
+      "path": "frontend/playwright.preview.config.ts",
+      "bytes": 798,
+      "sha256": "08a9a502a544841d235ed492f89f0f9236394db88e4792f6e538de778c98bc20"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "bytes": 19417,
+      "sha256": "dba89bc33333253488c52c0c43965cdf88455344a4b1b95c068453d1599dc2a2"
+    },
+    {
+      "path": "frontend/src/ExperimentalTimetable.tsx",
+      "bytes": 24185,
+      "sha256": "166eb3f0c14082793e4b8425a0e460c5174eecf0d1870175117dacd270110bbb"
+    },
+    {
+      "path": "frontend/src/Timetable.tsx",
+      "bytes": 13830,
+      "sha256": "39e756d03cfab9c4b61b04879c6d7fd069517a4517568ad8fb06856fe8f376dc"
+    },
+    {
+      "path": "frontend/src/api.generated.ts",
+      "bytes": 40917,
+      "sha256": "f49489ccfeb3b24d39224e345aa9a8ffb377cd0f35a22da67895135cf80650c0"
+    },
+    {
+      "path": "frontend/src/experimentalFixtures.json",
+      "bytes": 3395,
+      "sha256": "40a0bfb4232a3c81c6e31f3b3cc88d3962fbe9c91285987bdb2b78f7779a339d"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "bytes": 237,
+      "sha256": "46443a53ae77169a882cab8fb73a0d5950a50c17b8b52a54ab9d7449133b871d"
+    },
+    {
+      "path": "frontend/src/style.css",
+      "bytes": 5455,
+      "sha256": "f16e156b15d9cc753380ecd1ceb2c4ad1c59060b5ffdded1add7bd2c58bdd43a"
+    },
+    {
+      "path": "frontend/tests/App.test.tsx",
+      "bytes": 6780,
+      "sha256": "0ff084f082beef1d3a67a368b0aa7370dc8a4f8dad7dade73146b83f208cc0ad"
+    },
+    {
+      "path": "frontend/tests/ExperimentalTimetable.test.tsx",
+      "bytes": 16668,
+      "sha256": "334fd3aa4ea45f7e4b31675ef90e6b827abeeec8115e573d2068250b94f09f22"
+    },
+    {
+      "path": "frontend/tests/Timetable.test.tsx",
+      "bytes": 2382,
+      "sha256": "7b33a034bde23e556a750acef8b50a6b134e4fbdf2a36b434ece7fc8f86ae69e"
+    },
+    {
+      "path": "frontend/tests/e2e/experimental.spec.ts",
+      "bytes": 5590,
+      "sha256": "c8e6bd7c04d13ee88a098511411d185a02444f1d87f79b5659b0ad81ce5f3b3e"
+    },
+    {
+      "path": "frontend/tests/e2e/timetable.spec.ts",
+      "bytes": 5172,
+      "sha256": "3bdbb708c27d3d69a7e9695046dc0bee2134bec21ac7703e438697bbf763e202"
+    },
+    {
+      "path": "frontend/tests/e2e/tsp.spec.ts",
+      "bytes": 9489,
+      "sha256": "293046379f0d1fd39567bd0edf8f4dff2cb4501c2c14e100cea6440b44813393"
+    },
+    {
+      "path": "frontend/tests/fixtures/experimental.json",
+      "bytes": 5018,
+      "sha256": "102b21dcbfea3b4b09070eb750f7555347bac83830d36b2314e4bed542d936da"
+    },
+    {
+      "path": "frontend/tests/setup.ts",
+      "bytes": 149,
+      "sha256": "ace51ddf220516380965ca2e146ee99b1024f32578c033689c32f834de4baab0"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 436,
+      "sha256": "dffafdb863c16ab40a5f515e33b1c9dde29e254dc6934765b3f8dd261a920fdd"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "bytes": 445,
+      "sha256": "6e7c6078904ecb7a9e7b93545e316b16f4d728628e193cf1ebf7224ce8c4808a"
+    },
+    {
+      "path": "publication-files.json",
+      "bytes": 6613,
+      "sha256": "069338fc0e492cd0b69327576f734ec8e8e878cff0811c5fe5f74d8dd00ef129"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 875,
+      "sha256": "01c85abee3fac790ffe7f15424cecd3e817da41b5e1ecd3f4fc5d93c2734527d"
+    },
+    {
+      "path": "requirements/api-macos-arm64-py312-snapshot.txt",
+      "bytes": 650,
+      "sha256": "5ae186056509836bd66ad5c3affb987d0c437fb12083dfd41c5af052f901bfd1"
+    },
+    {
+      "path": "requirements/api-macos-arm64-py312.lock",
+      "bytes": 8132,
+      "sha256": "a275108feca7a7ff077270316d5c37adf058177a8def4af48df030a564006b9a"
+    },
+    {
+      "path": "requirements/api-quantum-macos-arm64-py312.lock",
+      "bytes": 9232,
+      "sha256": "61d7161a91408dd821579e91c52925a7b332bcecea8c9a20678df6987eb57035"
+    },
+    {
+      "path": "requirements/api-quantum.in",
+      "bytes": 24,
+      "sha256": "73c452ee1cbcaf84030261cbf09af19b18f81f7d60de5ad89a055fff5f899ccc"
+    },
+    {
+      "path": "requirements/api.in",
+      "bytes": 93,
+      "sha256": "e86624e793e5075a04dff53223ed2928dcb2aa173b016dfd06fca4f0b4f1c518"
+    },
+    {
+      "path": "requirements/checkpoint1a.in",
+      "bytes": 172,
+      "sha256": "7eb3298a663f5c69ef513bba75e5ff39290ae9a7d5e084b29818b9f52f998216"
+    },
+    {
+      "path": "requirements/macos-arm64-py312.lock",
+      "bytes": 3750,
+      "sha256": "41f310dcb5a4069afffe9dc3ab90a2e6a5d4941664d76459917b693b0f59b00f"
+    },
+    {
+      "path": "requirements/mapper-macos-arm64-py312.lock",
+      "bytes": 7201,
+      "sha256": "d5e6b355d87f4c37a34b6ae7f555b28dd9f566eefa12472a2dc39af81c9b0e04"
+    },
+    {
+      "path": "requirements/mapper-snapshot.txt",
+      "bytes": 812,
+      "sha256": "569bb569839cb209a0c7cf3c8845f063997cbccc0446559ea702101ed1918f49"
+    },
+    {
+      "path": "requirements/mapper.in",
+      "bytes": 119,
+      "sha256": "59d72cd95e9a4403c65e586ee8336a2f86d970856d289defc8a405974f2eef8c"
+    },
+    {
+      "path": "requirements/quantum-macos-arm64-py312.lock",
+      "bytes": 4874,
+      "sha256": "e6e0c27a2b931089e3c22a2a1986b4f5be687fad3bdcd0cf6c33927119361ccc"
+    },
+    {
+      "path": "requirements/quantum.in",
+      "bytes": 213,
+      "sha256": "51922907b9c9a513d355c7436d2a918c211dc6fca4fd3190a4f6661e405a2940"
+    },
+    {
+      "path": "ruff.toml",
+      "bytes": 89,
+      "sha256": "badf5dd607b25747fa9fa6b7da4e039779930145ae067cb3a61f2eca94c8c92b"
+    },
+    {
+      "path": "schemas/openapi.json",
+      "bytes": 77780,
+      "sha256": "8a8ea4a70f8661fa9466eafbf8417ec977e9ec7170a0aff2c9d42fddd00149a1"
+    },
+    {
+      "path": "scripts/certify_research_mapping.py",
+      "bytes": 2988,
+      "sha256": "9225be62262859e16080710acf95b54f81aadddfa8219b7a28da273614874a82"
+    },
+    {
+      "path": "scripts/check_quality.sh",
+      "bytes": 293,
+      "sha256": "b42efb448fab2882d15d9aba8b0a39d6d5882d16446b84da6b0274aa549ddc03"
+    },
+    {
+      "path": "scripts/check_quantum_environment.py",
+      "bytes": 1498,
+      "sha256": "96c5f0bdb92fced2b0c9ef79398039ca78110ed527d4f3f1ad67c0564c0fde76"
+    },
+    {
+      "path": "scripts/create_publication_archive.py",
+      "bytes": 4322,
+      "sha256": "bfd998cf265f181740fd8d57fefcbefc2ac97408b94fef5406ee3583d64fa5be"
+    },
+    {
+      "path": "scripts/create_review_archive.py",
+      "bytes": 5691,
+      "sha256": "0848c922a089b5f717331ea115fcb9961ca0dce79615de27a142997b00ce9b16"
+    },
+    {
+      "path": "scripts/evidence_timetable.py",
+      "bytes": 3345,
+      "sha256": "31d6833c4b54a5a736ffd8a585ee0189bce74b5831a07c1d446618f7cd360dfe"
+    },
+    {
+      "path": "scripts/export_openapi.py",
+      "bytes": 617,
+      "sha256": "703abb88aafbd25ec849d914d79ebdb98575df081528f33c495b755ba5db99aa"
+    },
+    {
+      "path": "src/quantum_workload_studio/__init__.py",
+      "bytes": 104,
+      "sha256": "6610f685e6c40d2c5142356149b6e91a8c9426827920afa18c2a859bff4648b5"
+    },
+    {
+      "path": "src/quantum_workload_studio/api/__init__.py",
+      "bytes": 50,
+      "sha256": "0d4dfdb60a0ec821b31f4170552a3e6ee07562bf77ad54ae4138875c8f7c5d7d"
+    },
+    {
+      "path": "src/quantum_workload_studio/api/app.py",
+      "bytes": 17935,
+      "sha256": "db48c6f02be668be9dc62dc3998904787e5e18facc2a104bad742e8156e7b97d"
+    },
+    {
+      "path": "src/quantum_workload_studio/api/experimental.py",
+      "bytes": 20797,
+      "sha256": "9a224057cc502b8aab0a0d4cf05658e83a778d85df94c3ebd29098c50d0f3129"
+    },
+    {
+      "path": "src/quantum_workload_studio/api/guarded_application.py",
+      "bytes": 4314,
+      "sha256": "c99fcb9a7b68251f9aadf45f2e59f9ed239e448047a13eb1b52be0f9c457f124"
+    },
+    {
+      "path": "src/quantum_workload_studio/api/guarded_session.py",
+      "bytes": 9446,
+      "sha256": "3ac956f4de435be27e7b89db724ff5d0c3659b6c9d3aaef88ee380c315d7c013"
+    },
+    {
+      "path": "src/quantum_workload_studio/api/models.py",
+      "bytes": 2443,
+      "sha256": "2ff9399178018cac9dfb08aca4c17d450984a00b912aca1b3a1e942e094d1191"
+    },
+    {
+      "path": "src/quantum_workload_studio/api/timetable.py",
+      "bytes": 5798,
+      "sha256": "fb0499b51bab9ac9fd803c2f4742c9daad1611e104a8036510d8ca07b0d47c17"
+    },
+    {
+      "path": "src/quantum_workload_studio/classical/__init__.py",
+      "bytes": 65,
+      "sha256": "3f2ef98bec8b06f25d7a35f7b2e0124c076b00ce6ddf659ba659a743ac9e0d6b"
+    },
+    {
+      "path": "src/quantum_workload_studio/classical/timetable.py",
+      "bytes": 6373,
+      "sha256": "cdb4464915382ef64f156926a85dd73ff713d4ed307e2082834900827566e16f"
+    },
+    {
+      "path": "src/quantum_workload_studio/classical/tsp.py",
+      "bytes": 5662,
+      "sha256": "2ed316bd913909f0195fdd9912f9ed1ecadda3b08c3ffdea2c57a331e0b1d4cf"
+    },
+    {
+      "path": "src/quantum_workload_studio/cli.py",
+      "bytes": 4369,
+      "sha256": "77fc0492b6dc46cca4dcf9e4ed39f6705229e7332bf78836e62c0ac36357fb97"
+    },
+    {
+      "path": "src/quantum_workload_studio/domains/__init__.py",
+      "bytes": 58,
+      "sha256": "3e5c9abc0c27267bb89b48dcaad84c1e46705d050133f5fd7297631febb3dfcd"
+    },
+    {
+      "path": "src/quantum_workload_studio/domains/timetable.py",
+      "bytes": 1619,
+      "sha256": "215ca77e3310a27b4e977d51acd1eb4d9d7df8b38b39d1b1340b9b270e3b194c"
+    },
+    {
+      "path": "src/quantum_workload_studio/domains/tsp.py",
+      "bytes": 2585,
+      "sha256": "8e0aab1a549e72a175c161e8d1bc8e69f551fed8ce113d6a2c6613358febf2e2"
+    },
+    {
+      "path": "src/quantum_workload_studio/evidence.py",
+      "bytes": 9188,
+      "sha256": "1cb0437f10ddbf8e6c9bd3a761658555284f7e713ba5c5d02d9ce2fdcf1e7886"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/__init__.py",
+      "bytes": 65,
+      "sha256": "ea8653a10bc9e9f928288622b24d9351b1b14e374ac1b5b371595972bc5a79dd"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/application_guardian.py",
+      "bytes": 18834,
+      "sha256": "492dc130157d29816e9a3ec60f5d4937490851aedd7e50eeb84fabce9b176151"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/b1_journal.py",
+      "bytes": 28980,
+      "sha256": "2720b41e11305aa8e51941e1fa582e7537f698dcdb37a17d12c8241d58f94292"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/b1_provenance.py",
+      "bytes": 4321,
+      "sha256": "9c1f3bd91f9bc14ec52572b59141823578cfa1fdfe955ff2c49250ff67d994e3"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/foreground_session.py",
+      "bytes": 5982,
+      "sha256": "809491f0a2366749104258f04d241d42c32c6b9ea383a2204822fb9ce0b336c7"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/local.py",
+      "bytes": 21080,
+      "sha256": "b84d664e3c6a9f90b1461b486590e28a1773b69499c6fbe4dd6135bdeb938dea"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/local_b1.py",
+      "bytes": 19514,
+      "sha256": "14bf1e5beb856f6ad33950085e3e3146fa24a1ad4aa50103026064beed0463fb"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/mapping_certificate.py",
+      "bytes": 11280,
+      "sha256": "3f755dab6bc1f99f536be30fde51b7a65a9899465b42b8f840887f98bf3a6753"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/one_use_authorization.py",
+      "bytes": 6247,
+      "sha256": "a69997d480bedc1af2b7cd40b1fbe884dbef5cb4be5d9480eacd7ae3b706bbfd"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/operator.py",
+      "bytes": 3481,
+      "sha256": "ebe3359fb875f3b03d0289fbedf1218de095221b21bd086c52539e9a81f1bc54"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/research_mapping.py",
+      "bytes": 9801,
+      "sha256": "c8e0517481052eac7beaeaa5b5c5534b89a9e6d67ffd030a486cf5cbfd95000c"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/session_channel.py",
+      "bytes": 5403,
+      "sha256": "16b96afd26605ec2c5d368dd72bf9ff7a92b8c36fc81e54ed026ae1dd895d284"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/session_protocol.json",
+      "bytes": 529,
+      "sha256": "8f5fbf490b2b766ffd96f9202ef9b4dd947fd65363373847eb1aae816f809ce1"
+    },
+    {
+      "path": "src/quantum_workload_studio/execution/verification_worker.py",
+      "bytes": 2989,
+      "sha256": "177a33baba73c7e936c53f91fa3dee74b819190a5b135df170d3056c74e0a3ec"
+    },
+    {
+      "path": "src/quantum_workload_studio/local_cli.py",
+      "bytes": 3384,
+      "sha256": "6167a231b357cb98f46312c3891061b338f4a268bcaf2d41488b9560a0852e4f"
+    },
+    {
+      "path": "src/quantum_workload_studio/models/__init__.py",
+      "bytes": 46,
+      "sha256": "520d162b263a22dfe0f2bb201eb99d09100db8468f2c7edb82e08c1922b8ee15"
+    },
+    {
+      "path": "src/quantum_workload_studio/models/timetable.py",
+      "bytes": 5696,
+      "sha256": "4923511c03e4d6d467f54ad11f4a1ea8a62515291afa6811471edc9781ef3c67"
+    },
+    {
+      "path": "src/quantum_workload_studio/models/tsp.py",
+      "bytes": 5433,
+      "sha256": "a1e85d959412514c4eeecca7cbd7d72af056b48b31bcc2e983d42bdc7ff9cc59"
+    },
+    {
+      "path": "src/quantum_workload_studio/qubo/__init__.py",
+      "bytes": 70,
+      "sha256": "d20001122983fbfcc31ef646f08a549bfb96501cef5b6480ea640c3954841d76"
+    },
+    {
+      "path": "src/quantum_workload_studio/qubo/basis.py",
+      "bytes": 1325,
+      "sha256": "dc476dc3d0362469303aad47df886282d5cd21003dbca12525af4381666608fe"
+    },
+    {
+      "path": "src/quantum_workload_studio/qubo/timetable.py",
+      "bytes": 8954,
+      "sha256": "c4dd7ee757fbf9577a61f80212325acdaae542ce4549234f005728500c985f50"
+    },
+    {
+      "path": "src/quantum_workload_studio/qubo/tsp.py",
+      "bytes": 13754,
+      "sha256": "e698d6272ac6470653746496b9c911c901cb164767f147a26a09871c5bb24cd2"
+    },
+    {
+      "path": "src/quantum_workload_studio/services/__init__.py",
+      "bytes": 72,
+      "sha256": "3b394a00d5d9f18f7d100eb8676509cfde92c5e3e4f05b72d2a33410f4ddbe23"
+    },
+    {
+      "path": "src/quantum_workload_studio/services/timetable.py",
+      "bytes": 1758,
+      "sha256": "6c6d6592091ffbeaad9a0086a62385218e19f5a08ac4c4d2f8b47bc89d418cdf"
+    },
+    {
+      "path": "src/quantum_workload_studio/services/tsp.py",
+      "bytes": 2587,
+      "sha256": "17213b11e46e92682cd9602737acd8b6a6a66e6084b19612a2210279cf047b90"
+    },
+    {
+      "path": "src/quantum_workload_studio/timetable_cli.py",
+      "bytes": 4182,
+      "sha256": "9a406d817a3d09dca972525900da9798d5e44181ad737e2f9063c84aa445b04d"
+    },
+    {
+      "path": "tests/api/test_experimental.py",
+      "bytes": 15512,
+      "sha256": "5efe48d5418dd78930ff7873b146cea029c4182d43f2d36f2f782601d69bc4d9"
+    },
+    {
+      "path": "tests/api/test_guarded_integration.py",
+      "bytes": 33339,
+      "sha256": "24c138964e2f493e6b472f46867e6cb38e2fd22585ef04758e09b2ea0a26cb39"
+    },
+    {
+      "path": "tests/api/test_service.py",
+      "bytes": 11731,
+      "sha256": "1d3b9b2209be6825a5d32b66b6bb381baf428f344ff82623c11b2c3029f4d14b"
+    },
+    {
+      "path": "tests/api/test_startup_timings.py",
+      "bytes": 1841,
+      "sha256": "a9cce19e4653e2bbbf754284be2d5c02bb93fc1810d7186b832191995e0ed132"
+    },
+    {
+      "path": "tests/api/test_timetable_service.py",
+      "bytes": 8704,
+      "sha256": "fa5885dedeed52b46bd7871aa6804415217958b9d308b744ebc7267be94df2d9"
+    },
+    {
+      "path": "tests/b1_no_shots_policy.py",
+      "bytes": 1106,
+      "sha256": "d49c11681dfd46058d5b8eaad9e8494726c0512dd52a25484f4607681c00ab46"
+    },
+    {
+      "path": "tests/browser_app.py",
+      "bytes": 1369,
+      "sha256": "c1163a20839370cf3a3f5e3a09448502fa1818f21956dd766726d63f68238eb8"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 273,
+      "sha256": "56d08fa6227a34e672e2e199e04dbac599f3d2c19806c8c40c0d7a5f065af48f"
+    },
+    {
+      "path": "tests/fixtures/accounting-baseline/README.md",
+      "bytes": 341,
+      "sha256": "61ee0db18533d969c53a6dbb6e97b37eab3d84eef72286d07f56a22ab35c0feb"
+    },
+    {
+      "path": "tests/fixtures/accounting-baseline/attempt.json",
+      "bytes": 511,
+      "sha256": "be60db7751f0eac3b3b588650559f9ccc0d88fd9182f0c621ec2cb51dcc45efd"
+    },
+    {
+      "path": "tests/fixtures/accounting-baseline/parent.jsonl",
+      "bytes": 3454,
+      "sha256": "4088d8df136ddf1a8d4652da238b6b3b3a84c464b53da45a57ae1264a63e114d"
+    },
+    {
+      "path": "tests/fixtures/accounting-baseline/worker.jsonl",
+      "bytes": 988,
+      "sha256": "09d4a0af3f8830f255638b235b303ed1050820a665258a5aae9fcbfaa0de527a"
+    },
+    {
+      "path": "tests/fixtures/supervision_synthetic.json",
+      "bytes": 4629,
+      "sha256": "320f7bcbf46cbe594f8af3bc2bdcab63a38c8e018515d45e37e46501e4f9728f"
+    },
+    {
+      "path": "tests/genuine_dispatch_policy.py",
+      "bytes": 1322,
+      "sha256": "6b724d13425acd3f6ab79b9cd5050169cb8a13d333942522d80f065a0e936d63"
+    },
+    {
+      "path": "tests/helpers/make_accounting_fixture.py",
+      "bytes": 3431,
+      "sha256": "e9eeb699c224c597da1eed7b98d1a3e1603296ce3a348b13b7636beb7ec36827"
+    },
+    {
+      "path": "tests/helpers/readiness.py",
+      "bytes": 436,
+      "sha256": "6b826b912a9c220f53ff27a1840313a54ca21ab858ba53ba36420320731b6ea7"
+    },
+    {
+      "path": "tests/mapping_only_policy.py",
+      "bytes": 2941,
+      "sha256": "64016a3ec909ccb3a4c4503eccae9bd2ad97541b46d62e1e692d593e129d426e"
+    },
+    {
+      "path": "tests/quantum/test_b1_closeout.py",
+      "bytes": 14819,
+      "sha256": "d4e705c9c7b22d6a5df6155ef062c84353a50b33a4633bf34f476b4024c7434c"
+    },
+    {
+      "path": "tests/quantum/test_b1_evidence.py",
+      "bytes": 12977,
+      "sha256": "70bfb367fcf9e2cfb20194cd654c2c6f85ceac4b24e70ec683fb3c538df20397"
+    },
+    {
+      "path": "tests/quantum/test_classical_expansion.py",
+      "bytes": 2660,
+      "sha256": "45146fd0553054c4f7a57548b23ea904611ff970e02a8a2f50fd20572ee22376"
+    },
+    {
+      "path": "tests/quantum/test_evidence_contract_v3.py",
+      "bytes": 5908,
+      "sha256": "279ef441ac0a3986f4d1c76fe10e010b7a405426fe3c186bd37190f7f4bcd494"
+    },
+    {
+      "path": "tests/quantum/test_foreground_session.py",
+      "bytes": 5608,
+      "sha256": "416aaba5893b21c035dc8aa67cda8e026dd19226345fd427dea2bf1404e8962c"
+    },
+    {
+      "path": "tests/quantum/test_local.py",
+      "bytes": 6478,
+      "sha256": "54c609971081a8b42c0f59af259b5f93612bfb5a26eed323c421ccb0f014abcf"
+    },
+    {
+      "path": "tests/quantum/test_local_b1.py",
+      "bytes": 12225,
+      "sha256": "ea52518f34ee06a2ad49b4b34cd88e499857cc5cdc88b1cdf8e5b7b63ddee460"
+    },
+    {
+      "path": "tests/quantum/test_one_use_authorization.py",
+      "bytes": 4423,
+      "sha256": "c4c1780eb913ca1bb622061d738e71cd8c1ad34c542c3f6480fcd54f7e97093c"
+    },
+    {
+      "path": "tests/quantum/test_operator.py",
+      "bytes": 3558,
+      "sha256": "b5b7812ded94ede4869fc9e19afff98b64816cbd2a9f3c7ab60d748f405b8910"
+    },
+    {
+      "path": "tests/quantum/test_research_mapping.py",
+      "bytes": 14040,
+      "sha256": "2856bdb18c842f9b9eaeaf93979285243d17c5f4b5053b720b30750b96929bdd"
+    },
+    {
+      "path": "tests/test_classical.py",
+      "bytes": 4802,
+      "sha256": "1e272032fc517a71cbb9d9f2039cb83ea614189242d4c51e8741f0abc46122be"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "bytes": 5033,
+      "sha256": "9359cada55ecf1d707d87dd87725cd991832c4fa1f22f29d53e37d2b8c2f386a"
+    },
+    {
+      "path": "tests/test_publication_archive.py",
+      "bytes": 5138,
+      "sha256": "0e48a833df12bab7660047a32fe7ef5c1480451b413296d941b3c06c43a121a7"
+    },
+    {
+      "path": "tests/test_publication_boundary_compat.py",
+      "bytes": 2061,
+      "sha256": "d3dc90f065dfaf0ae7611e437bea5be608b2621c6f1c47bf4b823e3c7f191d99"
+    },
+    {
+      "path": "tests/test_qubo.py",
+      "bytes": 7677,
+      "sha256": "e4742aee57517be5b0f8cd58ef6afef2fe4ca0cc990ccad96c68774e44b8e283"
+    },
+    {
+      "path": "tests/test_review_archive.py",
+      "bytes": 2008,
+      "sha256": "1b9b6f80591f5bdb6bd9a6d12f3362e537a14ef884541c5f2096bd692a74b568"
+    },
+    {
+      "path": "tests/test_timetable.py",
+      "bytes": 10282,
+      "sha256": "6a33129034cd8ca450af6643aa64af51b3b6f59b13a37c2d96b741a69d36e22d"
+    }
+  ],
+  "candidate_id": "dc4a7fd2b89ac772a0d9c5b5abec4e1d90cb435a9f0a660e8dbbec027781b351"
+}

@@ -136,6 +136,169 @@
         "title": "ApiResult",
         "type": "object"
       },
+      "Attempt": {
+        "additionalProperties": false,
+        "properties": {
+          "fixture": {
+            "enum": [
+              "B0",
+              "B1"
+            ],
+            "title": "Fixture",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fixture"
+        ],
+        "title": "Attempt",
+        "type": "object"
+      },
+      "Capability": {
+        "additionalProperties": false,
+        "properties": {
+          "genuine_execution_available": {
+            "default": false,
+            "title": "Genuine Execution Available",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "synthetic_test_only",
+            "enum": [
+              "synthetic_test_only",
+              "local_cpu_quantum",
+              "guarded_nonquantum_test"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "release_blocker": {
+            "default": "parent_death_cleanup_unverified",
+            "enum": [
+              "parent_death_cleanup_unverified",
+              "restricted_external_supervision_only"
+            ],
+            "title": "Release Blocker",
+            "type": "string"
+          },
+          "reserved_fixture": {
+            "anyOf": [
+              {
+                "enum": [
+                  "B0",
+                  "B1"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reserved Fixture"
+          },
+          "state": {
+            "enum": [
+              "disabled",
+              "dependencies_unavailable",
+              "restricted_test_mode",
+              "genuine_execution_unavailable",
+              "authorized_local_session",
+              "restricted_guarded_test_mode"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "supported_fixtures": {
+            "default": [
+              "B0",
+              "B1"
+            ],
+            "items": {
+              "enum": [
+                "B0",
+                "B1"
+              ],
+              "type": "string"
+            },
+            "title": "Supported Fixtures",
+            "type": "array"
+          },
+          "unsupported_workload_state": {
+            "const": "unsupported_workload",
+            "default": "unsupported_workload",
+            "title": "Unsupported Workload State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "Capability",
+        "type": "object"
+      },
+      "Cleanup": {
+        "additionalProperties": false,
+        "properties": {
+          "forced_cleanup": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forced Cleanup"
+          },
+          "monitor_unavailable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monitor Unavailable"
+          },
+          "observed_peak_worker_rss_bytes": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Peak Worker Rss Bytes"
+          },
+          "worker_alive_after_cleanup": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worker Alive After Cleanup"
+          },
+          "worker_exitcode": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worker Exitcode"
+          }
+        },
+        "title": "Cleanup",
+        "type": "object"
+      },
       "Compile": {
         "additionalProperties": false,
         "properties": {
@@ -346,6 +509,305 @@
           "error"
         ],
         "title": "ErrorResponse",
+        "type": "object"
+      },
+      "ExperimentalResult": {
+        "additionalProperties": false,
+        "properties": {
+          "absolute_gap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Absolute Gap"
+          },
+          "assignment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimetableAssignment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attempt_id": {
+            "title": "Attempt Id",
+            "type": "string"
+          },
+          "backend": {
+            "default": "synthetic_nonquantum_adapter",
+            "enum": [
+              "synthetic_nonquantum_adapter",
+              "statevector_cpu",
+              "guarded_nonquantum_executor"
+            ],
+            "title": "Backend",
+            "type": "string"
+          },
+          "backend_elapsed_s": {
+            "minimum": 0.0,
+            "title": "Backend Elapsed S",
+            "type": "number"
+          },
+          "best_original_objective_across_trace": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Original Objective Across Trace"
+          },
+          "cleanup": {
+            "$ref": "#/components/schemas/Cleanup"
+          },
+          "cleanup_scope": {
+            "default": "synthetic callback metadata; not native process observations",
+            "title": "Cleanup Scope",
+            "type": "string"
+          },
+          "decoded_shots": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decoded Shots"
+          },
+          "delivered_shots": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivered Shots"
+          },
+          "evidence_completeness": {
+            "enum": [
+              "complete",
+              "partial",
+              "empty",
+              "unknown"
+            ],
+            "title": "Evidence Completeness",
+            "type": "string"
+          },
+          "exact_reference": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exact Reference"
+          },
+          "execution_mode": {
+            "default": "synthetic_test",
+            "enum": [
+              "synthetic_test",
+              "local_cpu_quantum",
+              "guarded_nonquantum_test"
+            ],
+            "title": "Execution Mode",
+            "type": "string"
+          },
+          "execution_status": {
+            "enum": [
+              "completed",
+              "error",
+              "timeout",
+              "cancelled",
+              "evidence_incomplete",
+              "validation_error",
+              "memory_limit"
+            ],
+            "title": "Execution Status",
+            "type": "string"
+          },
+          "feasible_shots": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feasible Shots"
+          },
+          "final_parameter_result": {
+            "title": "Final Parameter Result",
+            "type": "null"
+          },
+          "fixture": {
+            "enum": [
+              "B0",
+              "B1"
+            ],
+            "title": "Fixture",
+            "type": "string"
+          },
+          "genuine_execution": {
+            "default": false,
+            "title": "Genuine Execution",
+            "type": "boolean"
+          },
+          "instance_hash": {
+            "title": "Instance Hash",
+            "type": "string"
+          },
+          "invalid_shots": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invalid Shots"
+          },
+          "issue": {
+            "default": "none",
+            "enum": [
+              "none",
+              "execution_failed",
+              "contradictory_evidence",
+              "finalization_failed"
+            ],
+            "title": "Issue",
+            "type": "string"
+          },
+          "maximum_requested_shots": {
+            "minimum": 0.0,
+            "title": "Maximum Requested Shots",
+            "type": "integer"
+          },
+          "optimizer": {
+            "$ref": "#/components/schemas/Optimizer"
+          },
+          "received_shots": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received Shots"
+          },
+          "requested_shots_per_evaluation": {
+            "minimum": 0.0,
+            "title": "Requested Shots Per Evaluation",
+            "type": "integer"
+          },
+          "result_persistence": {
+            "default": "not_attempted",
+            "enum": [
+              "persisted",
+              "failed",
+              "not_attempted"
+            ],
+            "title": "Result Persistence",
+            "type": "string"
+          },
+          "result_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Sha256"
+          },
+          "seal_status": {
+            "default": "not_attempted",
+            "enum": [
+              "sealed",
+              "failed",
+              "not_attempted"
+            ],
+            "title": "Seal Status",
+            "type": "string"
+          },
+          "timing_scope": {
+            "default": "attempt allocation, evidence setup and injected adapter execution; excludes fixture/storage-root preparation, projection, final persistence and HTTP latency",
+            "enum": [
+              "attempt allocation, evidence setup and injected adapter execution; excludes fixture/storage-root preparation, projection, final persistence and HTTP latency",
+              "guardian admission, attempt storage, engine computation and projection; excludes final persistence and HTTP latency"
+            ],
+            "title": "Timing Scope",
+            "type": "string"
+          },
+          "unknown_receipt_evaluation_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Unknown Receipt Evaluation Ids",
+            "type": "array"
+          },
+          "unresolved_evaluation_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Unresolved Evaluation Ids",
+            "type": "array"
+          },
+          "unvalidated_shots": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unvalidated Shots"
+          }
+        },
+        "required": [
+          "attempt_id",
+          "fixture",
+          "instance_hash",
+          "execution_status",
+          "evidence_completeness",
+          "requested_shots_per_evaluation",
+          "maximum_requested_shots",
+          "received_shots",
+          "delivered_shots",
+          "decoded_shots",
+          "feasible_shots",
+          "invalid_shots",
+          "unvalidated_shots",
+          "unresolved_evaluation_ids",
+          "unknown_receipt_evaluation_ids",
+          "backend_elapsed_s"
+        ],
+        "title": "ExperimentalResult",
         "type": "object"
       },
       "FixedVariable": {
@@ -593,6 +1055,41 @@
           "distances"
         ],
         "title": "MatrixInput",
+        "type": "object"
+      },
+      "Optimizer": {
+        "additionalProperties": false,
+        "properties": {
+          "convergence_verified": {
+            "const": false,
+            "default": false,
+            "title": "Convergence Verified",
+            "type": "boolean"
+          },
+          "reported_status": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reported Status"
+          },
+          "reported_success": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reported Success"
+          }
+        },
+        "title": "Optimizer",
         "type": "object"
       },
       "Penalty": {
@@ -1820,10 +2317,136 @@
   },
   "info": {
     "title": "Quantum Workload Studio \u2014 local TSP and B1 timetable",
-    "version": "0.1.0"
+    "version": "0.2.0rc1"
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/experimental/timetable/local/attempt": {
+      "post": {
+        "operationId": "attempt_api_experimental_timetable_local_attempt_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Attempt"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperimentalResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "summary": "Attempt"
+      }
+    },
+    "/api/experimental/timetable/local/capability": {
+      "get": {
+        "operationId": "capabilities_api_experimental_timetable_local_capability_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capability"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "summary": "Capabilities"
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "health_api_health_get",

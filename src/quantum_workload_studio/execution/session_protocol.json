@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "AJITA_E2_3C_GENUINE_SINGLE_ATTEMPT",
+  "test_purpose": "AJITA_GUARDED_NONQUANTUM_TEST",
+  "frozen_contract_sha256": "d1d76e533cebea7c9a21db3dfb11a99b75c48ffa519da3cb0c17800fd38b16b7",
+  "allocations_s": {
+    "readiness": 5,
+    "admission": 8,
+    "compute": 20,
+    "native_cleanup": 2,
+    "finalization": 5,
+    "external_safety": 5
+  },
+  "application_envelope_s": 45,
+  "probe_envelope_s": 12,
+  "host": "127.0.0.1",
+  "port": 8765,
+  "max_attempts": 1,
+  "worker_ack_timeout_s": 4
+}

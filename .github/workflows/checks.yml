@@ -6,6 +6,8 @@ jobs:
   classical-and-ui:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      PYTHONPATH: src:tests
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,11 +20,11 @@ jobs:
       # Mac wheel hashes are deliberately not presented as Linux wheel hashes.
       # This job pins all versions via the snapshot; only local Mac hashes were certified.
       - run: python -m pip install -r requirements/api-macos-arm64-py312-snapshot.txt
-      - run: python -m pip install --no-deps --no-build-isolation -e .
-      - run: python -m pytest tests/test_classical.py tests/test_qubo.py tests/test_cli.py tests/test_timetable.py tests/api -q
       - run: npm ci --prefix frontend
+      - run: npm --prefix frontend run build
+      # Tests import the manifest-bound checkout through pytest pythonpath; package builds are verified separately.
+      - run: python -m pytest tests/test_classical.py tests/test_qubo.py tests/test_cli.py tests/test_timetable.py tests/api -q -p mapping_only_policy -p b1_no_shots_policy -p genuine_dispatch_policy
       - run: QWS_PYTHON=python sh scripts/check_quality.sh
       - run: npm --prefix frontend test
-      - run: npm --prefix frontend run build
       # This job checks classical solvers and the frontend. Optional quantum
       # execution and browser acceptance use separate local verification.

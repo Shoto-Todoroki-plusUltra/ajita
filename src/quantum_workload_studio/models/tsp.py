@@ -18,7 +18,10 @@ class StrictModel(BaseModel):
 
 class MatrixInput(StrictModel):
     kind: Literal["matrix"]
-    distances: Annotated[list[Annotated[list[Nonnegative], Field(min_length=4, max_length=200)]], Field(min_length=4, max_length=200)]
+    distances: Annotated[
+        list[Annotated[list[Nonnegative], Field(min_length=4, max_length=200)]],
+        Field(min_length=4, max_length=200),
+    ]
 
 
 class Point(StrictModel):
@@ -85,7 +88,9 @@ class TspInstance(StrictModel):
         return d
 
     def instance_hash(self) -> str:
-        payload = json.dumps(self.model_dump(), sort_keys=True, separators=(",", ":"), allow_nan=False)
+        payload = json.dumps(
+            self.model_dump(), sort_keys=True, separators=(",", ":"), allow_nan=False
+        )
         return hashlib.sha256(payload.encode()).hexdigest()
 
 
@@ -132,4 +137,6 @@ def evaluate_original_objective(instance: TspInstance, assignment: TspAssignment
         raise ValueError("original objective is only defined for a verified feasible route")
     d = instance.distance_matrix()
     indexes = {c: i for i, c in enumerate(instance.city_ids)}
-    return math.fsum(d[indexes[a]][indexes[b]] for a, b in zip(assignment.tour, assignment.tour[1:]))
+    return math.fsum(
+        d[indexes[a]][indexes[b]] for a, b in zip(assignment.tour, assignment.tour[1:])
+    )

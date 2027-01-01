@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+  "/api/experimental/timetable/local/attempt": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Attempt */
+    post: operations["attempt_api_experimental_timetable_local_attempt_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/experimental/timetable/local/capability": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Capabilities */
+    get: operations["capabilities_api_experimental_timetable_local_capability_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/health": {
     parameters: {
       query?: never;
@@ -196,6 +230,77 @@ export interface components {
         [key: string]: unknown;
       };
     };
+    /** Attempt */
+    Attempt: {
+      /**
+       * Fixture
+       * @enum {string}
+       */
+      fixture: "B0" | "B1";
+    };
+    /** Capability */
+    Capability: {
+      /**
+       * Genuine Execution Available
+       * @default false
+       */
+      genuine_execution_available: boolean;
+      /**
+       * Mode
+       * @default synthetic_test_only
+       * @enum {string}
+       */
+      mode:
+        "synthetic_test_only" | "local_cpu_quantum" | "guarded_nonquantum_test";
+      /**
+       * Release Blocker
+       * @default parent_death_cleanup_unverified
+       * @enum {string}
+       */
+      release_blocker:
+        | "parent_death_cleanup_unverified"
+        | "restricted_external_supervision_only";
+      /** Reserved Fixture */
+      reserved_fixture?: ("B0" | "B1") | null;
+      /**
+       * State
+       * @enum {string}
+       */
+      state:
+        | "disabled"
+        | "dependencies_unavailable"
+        | "restricted_test_mode"
+        | "genuine_execution_unavailable"
+        | "authorized_local_session"
+        | "restricted_guarded_test_mode";
+      /**
+       * Supported Fixtures
+       * @default [
+       *       "B0",
+       *       "B1"
+       *     ]
+       */
+      supported_fixtures: ("B0" | "B1")[];
+      /**
+       * Unsupported Workload State
+       * @default unsupported_workload
+       * @constant
+       */
+      unsupported_workload_state: "unsupported_workload";
+    };
+    /** Cleanup */
+    Cleanup: {
+      /** Forced Cleanup */
+      forced_cleanup?: boolean | null;
+      /** Monitor Unavailable */
+      monitor_unavailable?: boolean | null;
+      /** Observed Peak Worker Rss Bytes */
+      observed_peak_worker_rss_bytes?: number | null;
+      /** Worker Alive After Cleanup */
+      worker_alive_after_cleanup?: boolean | null;
+      /** Worker Exitcode */
+      worker_exitcode?: number | null;
+    };
     /** Compile */
     Compile: {
       instance: components["schemas"]["TimetableInstance"];
@@ -260,6 +365,126 @@ export interface components {
     /** ErrorResponse */
     ErrorResponse: {
       error: components["schemas"]["ApiError"];
+    };
+    /** ExperimentalResult */
+    ExperimentalResult: {
+      /** Absolute Gap */
+      absolute_gap?: number | null;
+      assignment?: components["schemas"]["TimetableAssignment"] | null;
+      /** Attempt Id */
+      attempt_id: string;
+      /**
+       * Backend
+       * @default synthetic_nonquantum_adapter
+       * @enum {string}
+       */
+      backend:
+        | "synthetic_nonquantum_adapter"
+        | "statevector_cpu"
+        | "guarded_nonquantum_executor";
+      /** Backend Elapsed S */
+      backend_elapsed_s: number;
+      /** Best Original Objective Across Trace */
+      best_original_objective_across_trace?: number | null;
+      cleanup?: components["schemas"]["Cleanup"];
+      /**
+       * Cleanup Scope
+       * @default synthetic callback metadata; not native process observations
+       */
+      cleanup_scope: string;
+      /** Decoded Shots */
+      decoded_shots: number | null;
+      /** Delivered Shots */
+      delivered_shots: number | null;
+      /**
+       * Evidence Completeness
+       * @enum {string}
+       */
+      evidence_completeness: "complete" | "partial" | "empty" | "unknown";
+      /** Exact Reference */
+      exact_reference?: number | null;
+      /**
+       * Execution Mode
+       * @default synthetic_test
+       * @enum {string}
+       */
+      execution_mode:
+        "synthetic_test" | "local_cpu_quantum" | "guarded_nonquantum_test";
+      /**
+       * Execution Status
+       * @enum {string}
+       */
+      execution_status:
+        | "completed"
+        | "error"
+        | "timeout"
+        | "cancelled"
+        | "evidence_incomplete"
+        | "validation_error"
+        | "memory_limit";
+      /** Feasible Shots */
+      feasible_shots: number | null;
+      /** Final Parameter Result */
+      final_parameter_result?: null;
+      /**
+       * Fixture
+       * @enum {string}
+       */
+      fixture: "B0" | "B1";
+      /**
+       * Genuine Execution
+       * @default false
+       */
+      genuine_execution: boolean;
+      /** Instance Hash */
+      instance_hash: string;
+      /** Invalid Shots */
+      invalid_shots: number | null;
+      /**
+       * Issue
+       * @default none
+       * @enum {string}
+       */
+      issue:
+        | "none"
+        | "execution_failed"
+        | "contradictory_evidence"
+        | "finalization_failed";
+      /** Maximum Requested Shots */
+      maximum_requested_shots: number;
+      optimizer?: components["schemas"]["Optimizer"];
+      /** Received Shots */
+      received_shots: number | null;
+      /** Requested Shots Per Evaluation */
+      requested_shots_per_evaluation: number;
+      /**
+       * Result Persistence
+       * @default not_attempted
+       * @enum {string}
+       */
+      result_persistence: "persisted" | "failed" | "not_attempted";
+      /** Result Sha256 */
+      result_sha256?: string | null;
+      /**
+       * Seal Status
+       * @default not_attempted
+       * @enum {string}
+       */
+      seal_status: "sealed" | "failed" | "not_attempted";
+      /**
+       * Timing Scope
+       * @default attempt allocation, evidence setup and injected adapter execution; excludes fixture/storage-root preparation, projection, final persistence and HTTP latency
+       * @enum {string}
+       */
+      timing_scope:
+        | "attempt allocation, evidence setup and injected adapter execution; excludes fixture/storage-root preparation, projection, final persistence and HTTP latency"
+        | "guardian admission, attempt storage, engine computation and projection; excludes final persistence and HTTP latency";
+      /** Unknown Receipt Evaluation Ids */
+      unknown_receipt_evaluation_ids: number[];
+      /** Unresolved Evaluation Ids */
+      unresolved_evaluation_ids: number[];
+      /** Unvalidated Shots */
+      unvalidated_shots: number | null;
     };
     /** FixedVariable */
     FixedVariable: {
@@ -357,6 +582,19 @@ export interface components {
        * @enum {string}
        */
       kind: "matrix";
+    };
+    /** Optimizer */
+    Optimizer: {
+      /**
+       * Convergence Verified
+       * @default false
+       * @constant
+       */
+      convergence_verified: false;
+      /** Reported Status */
+      reported_status?: number | null;
+      /** Reported Success */
+      reported_success?: boolean | null;
     };
     /** Penalty */
     Penalty: {
@@ -849,6 +1087,122 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+  attempt_api_experimental_timetable_local_attempt_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["Attempt"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExperimentalResult"];
+        };
+      };
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Gateway Timeout */
+      504: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
+  capabilities_api_experimental_timetable_local_capability_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Capability"];
+        };
+      };
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+      /** @description Gateway Timeout */
+      504: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ErrorResponse"];
+        };
+      };
+    };
+  };
   health_api_health_get: {
     parameters: {
       query?: never;

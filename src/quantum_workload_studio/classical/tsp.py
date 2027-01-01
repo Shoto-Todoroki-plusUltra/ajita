@@ -8,8 +8,13 @@ from typing import Literal
 from pydantic import Field
 
 from quantum_workload_studio.models.tsp import (
-    Nonnegative, StrictModel, TspAssignment, TspInstance, ValidationReport,
-    check_hard_constraints, evaluate_original_objective,
+    Nonnegative,
+    StrictModel,
+    TspAssignment,
+    TspInstance,
+    ValidationReport,
+    check_hard_constraints,
+    evaluate_original_objective,
 )
 
 
@@ -46,26 +51,44 @@ def exact_solve(instance: TspInstance) -> SolveResult:
     table = []
     for permutation in itertools.permutations(others):
         assignment = TspAssignment(tour=[instance.depot_id, *permutation, instance.depot_id])
-        table.append(RouteCost(assignment=assignment, objective=evaluate_original_objective(instance, assignment)))
+        table.append(
+            RouteCost(
+                assignment=assignment, objective=evaluate_original_objective(instance, assignment)
+            )
+        )
     optimum = min(row.objective for row in table)
     # Exact float ties only; no approximate equality asserted as an optimum tie.
     ties = [row.assignment for row in table if row.objective == optimum]
     return SolveResult(
-        instance_id=instance.instance_id, instance_hash=instance.instance_hash(),
-        solver_id="exact_tsp", solver_status="enumeration_complete", outcome="feasible",
-        assignment=ties[0], validation=check_hard_constraints(instance, ties[0]),
-        objective=optimum, objective_unit=instance.distance_unit, proven_optimal=True,
-        tied_optima=ties, enumerated_routes=table, solve_seconds=time.perf_counter()-start,
+        instance_id=instance.instance_id,
+        instance_hash=instance.instance_hash(),
+        solver_id="exact_tsp",
+        solver_status="enumeration_complete",
+        outcome="feasible",
+        assignment=ties[0],
+        validation=check_hard_constraints(instance, ties[0]),
+        objective=optimum,
+        objective_unit=instance.distance_unit,
+        proven_optimal=True,
+        tied_optima=ties,
+        enumerated_routes=table,
+        solve_seconds=time.perf_counter() - start,
         options={"depot_fixed": True, "tie_break": "input_city_order", "seed": None},
     )
 
 
-def ortools_solve(instance: TspInstance, *, scale: int = 1000, timeout_s: float = 1.0) -> SolveResult:
+def ortools_solve(
+    instance: TspInstance, *, scale: int = 1000, timeout_s: float = 1.0
+) -> SolveResult:
     from ortools.constraint_solver import pywrapcp, routing_enums_pb2
 
     if type(scale) is not int or not 1 <= scale <= 10**9:
         raise ValueError("scale must be integer in [1, 1e9]")
-    if type(timeout_s) not in (int, float) or not math.isfinite(timeout_s) or not 0.001 <= timeout_s <= 60:
+    if (
+        type(timeout_s) not in (int, float)
+        or not math.isfinite(timeout_s)
+        or not 0.001 <= timeout_s <= 60
+    ):
         raise ValueError("timeout_s must be finite in [0.001, 60]")
     n = len(instance.city_ids)
     d = instance.distance_matrix()
@@ -94,20 +117,33 @@ def ortools_solve(instance: TspInstance, *, scale: int = 1000, timeout_s: float 
             index = solution.Value(routing.NextVar(index))
         route.append(instance.depot_id)
         assignment = TspAssignment(tour=route)
-    validation = check_hard_constraints(instance, assignment) if assignment else ValidationReport(
-        checked=False, feasible=None, violations=[]
+    validation = (
+        check_hard_constraints(instance, assignment)
+        if assignment
+        else ValidationReport(checked=False, feasible=None, violations=[])
     )
     if assignment and not validation.feasible:
         raise ValueError("OR-Tools returned invalid original route")
     return SolveResult(
-        instance_id=instance.instance_id, instance_hash=instance.instance_hash(),
-        solver_id="ortools_tsp", solver_status=str(routing.status()),
-        outcome="feasible" if assignment else "no_solution", assignment=assignment,
+        instance_id=instance.instance_id,
+        instance_hash=instance.instance_hash(),
+        solver_id="ortools_tsp",
+        solver_status=str(routing.status()),
+        outcome="feasible" if assignment else "no_solution",
+        assignment=assignment,
         validation=validation,
         objective=evaluate_original_objective(instance, assignment) if assignment else None,
-        objective_unit=instance.distance_unit, proven_optimal=False, solve_seconds=elapsed,
-        options={"scale": scale, "rounding": "nearest_ties_to_even", "timeout_s": timeout_s,
-                 "strategy": "PATH_CHEAPEST_ARC", "search": "GREEDY_DESCENT", "seed": None,
-                 "integer_objective": solution.ObjectiveValue() if solution else None,
-                 "tour_rounding_error_bound": n/(2*scale)},
+        objective_unit=instance.distance_unit,
+        proven_optimal=False,
+        solve_seconds=elapsed,
+        options={
+            "scale": scale,
+            "rounding": "nearest_ties_to_even",
+            "timeout_s": timeout_s,
+            "strategy": "PATH_CHEAPEST_ARC",
+            "search": "GREEDY_DESCENT",
+            "seed": None,
+            "integer_objective": solution.ObjectiveValue() if solution else None,
+            "tour_rounding_error_bound": n / (2 * scale),
+        },
     )

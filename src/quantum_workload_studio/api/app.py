@@ -44,15 +44,16 @@ def error(code, message, status=400, details=None):
 
 
 class BoundedBody:
-    def __init__(self, app):
+    def __init__(self, app, allowed_origins=None):
         self.app = app
+        self.allowed_origins = frozenset(ORIGINS if allowed_origins is None else allowed_origins)
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["method"] != "POST":
             return await self.app(scope, receive, send)
         headers = dict(scope["headers"])
         origin = headers.get(b"origin", b"").decode()
-        if origin and origin not in ORIGINS:
+        if origin and origin not in self.allowed_origins:
             return await error(
                 "origin_rejected", "Only the local frontend origin is accepted", 403
             )(scope, receive, send)
@@ -114,7 +115,16 @@ class BoundedBody:
         return await self.app(scope, replay, send)
 
 
-def create_app(*, enable_quantum=None):
+def create_app(
+    *,
+    enable_quantum=None,
+    experimental_enabled=False,
+    experimental_executor=None,
+    experimental_storage_root=None,
+    experimental_dependency_probe=None,
+    experimental_session=None,
+    browser_origins=None,
+):
     enabled = (
         os.environ.get("QWS_ENABLE_LOCAL_QUANTUM") == "1"
         if enable_quantum is None
@@ -122,7 +132,7 @@ def create_app(*, enable_quantum=None):
     )
     app = FastAPI(
         title="Quantum Workload Studio — local TSP and B1 timetable",
-        version="0.1.0",
+        version="0.2.0rc1",
         responses={
             400: {"model": ErrorResponse},
             422: {"model": ErrorResponse},
@@ -130,10 +140,25 @@ def create_app(*, enable_quantum=None):
             504: {"model": ErrorResponse},
         },
     )
-    app.add_middleware(BoundedBody)
+    app.add_middleware(BoundedBody, allowed_origins=browser_origins)
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
     )
+    if experimental_session is not None:
+
+        @app.middleware("http")
+        async def restricted_session(request, call_next):
+            if (
+                request.method == "POST"
+                and request.url.path != "/api/experimental/timetable/local/attempt"
+            ):
+                return error(
+                    "reserved_session",
+                    "This foreground session permits only its reserved timetable attempt",
+                    503,
+                )
+            return await call_next(request)
+
     app.state.busy = False
     app.state.active_cancel = None
     app.state.last_worker = None
@@ -397,6 +422,18 @@ def create_app(*, enable_quantum=None):
     from quantum_workload_studio.api.timetable import register
 
     register(app, bounded, error)
+    from quantum_workload_studio.api.experimental import register as experimental_register
+
+    experimental_register(
+        app,
+        bounded,
+        error,
+        enabled=experimental_enabled,
+        executor=experimental_executor,
+        storage_root=experimental_storage_root,
+        dependency_probe=experimental_dependency_probe,
+        session=experimental_session,
+    )
     return app
 
 

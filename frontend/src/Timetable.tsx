@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ExperimentalTimetable } from "./ExperimentalTimetable";
 import type { components } from "./api.generated";
 
 type Instance = components["schemas"]["TimetableInstance"];
@@ -114,7 +115,7 @@ export function Timetable() {
   return (
     <main>
       <header>
-        <p className="eyebrow">QUANTUM WORKLOAD STUDIO / B1 CLASSROOMS</p>
+        <p className="eyebrow">AJITA / CLASSROOM TIMETABLING</p>
         <h1>
           One course. One slot.
           <br />A checked timetable.
@@ -124,7 +125,8 @@ export function Timetable() {
           conflicts. No recurrence or individual student sectioning.
         </p>
         <p className="disclaimer">
-          Research prototype · No quantum acceleration or novelty established
+          Research prototype · No quantum acceleration or novelty established ·
+          Apache-2.0 core · Restricted experimental workspace
         </p>
       </header>
       <div className="workspace">
@@ -364,9 +366,10 @@ export function Timetable() {
           )}
         </section>
       </div>
+      <ExperimentalTimetable />
       <footer>
-        B1 classroom timetabling · Classical solving and optional mathematical
-        inspection. No cloud jobs.
+        Single-event classroom timetabling · Local execution · Experimental
+        execution remains restricted
       </footer>
     </main>
   );

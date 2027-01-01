@@ -1,1 +1,1 @@
-"""Strict portable domain contracts."""
+"""Strict portable optimization contracts."""

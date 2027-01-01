@@ -1,0 +1,207 @@
+{
+  "parent": [
+    {
+      "kind": "requested",
+      "data": {}
+    },
+    {
+      "kind": "circuit",
+      "data": {
+        "logical_to_classical": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "kind": "result_returned",
+      "data": {
+        "evaluation": 0
+      }
+    },
+    {
+      "kind": "raw_result",
+      "data": {
+        "evaluation": 0,
+        "logical_to_classical": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "raw_counts": {
+          "0000": 3,
+          "1001": 1
+        },
+        "source": "SYNTHETIC NONQUANTUM"
+      }
+    },
+    {
+      "kind": "validated",
+      "data": {
+        "evaluation": 0,
+        "validation": {
+          "best_feasible": {
+            "assignment": {
+              "assignments": [
+                {
+                  "course_id": "Math",
+                  "room_id": "R1",
+                  "slot_id": "S1"
+                },
+                {
+                  "course_id": "Physics",
+                  "room_id": "R1",
+                  "slot_id": "S2"
+                }
+              ]
+            },
+            "bits_index_order": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "count": 1,
+            "original_objective": 1,
+            "raw_display": "1001",
+            "validation": {
+              "checked": true,
+              "feasible": true,
+              "violations": []
+            }
+          },
+          "decoded_rows": [
+            {
+              "assignment": {
+                "assignments": []
+              },
+              "bits_index_order": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "count": 3,
+              "original_objective": null,
+              "raw_display": "0000",
+              "validation": {
+                "checked": true,
+                "feasible": false,
+                "violations": [
+                  {
+                    "code": "course_count",
+                    "entity_ids": [
+                      "Math"
+                    ],
+                    "message": "expected one event, got 0"
+                  },
+                  {
+                    "code": "course_count",
+                    "entity_ids": [
+                      "Physics"
+                    ],
+                    "message": "expected one event, got 0"
+                  }
+                ]
+              }
+            },
+            {
+              "assignment": {
+                "assignments": [
+                  {
+                    "course_id": "Math",
+                    "room_id": "R1",
+                    "slot_id": "S1"
+                  },
+                  {
+                    "course_id": "Physics",
+                    "room_id": "R1",
+                    "slot_id": "S2"
+                  }
+                ]
+              },
+              "bits_index_order": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "count": 1,
+              "original_objective": 1,
+              "raw_display": "1001",
+              "validation": {
+                "checked": true,
+                "feasible": true,
+                "violations": []
+              }
+            }
+          ],
+          "feasible_fraction": 0.25,
+          "feasible_shots": 1,
+          "invalid_fraction": 0.75,
+          "invalid_shots": 3,
+          "raw_shots": 4,
+          "source": "supplied readout validation only; no sampler execution implied"
+        }
+      }
+    },
+    {
+      "kind": "evaluation_completed",
+      "data": {
+        "evaluation": 0,
+        "normalized_loss": 0,
+        "penalized_mean_unscaled": 0,
+        "source": "SYNTHETIC lifecycle only"
+      }
+    },
+    {
+      "kind": "optimizer",
+      "data": {
+        "message": "SYNTHETIC no optimizer executed",
+        "nfev": 1,
+        "success": false
+      }
+    },
+    {
+      "kind": "attempt_completed",
+      "data": {
+        "execution_status": "completed"
+      }
+    }
+  ],
+  "worker": [
+    {
+      "kind": "invocation_intent",
+      "data": {
+        "evaluation": 0,
+        "source": "SYNTHETIC"
+      }
+    },
+    {
+      "kind": "result_returned",
+      "data": {
+        "evaluation": 0
+      }
+    },
+    {
+      "kind": "raw_result",
+      "data": {
+        "evaluation": 0,
+        "logical_to_classical": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "raw_counts": {
+          "0000": 3,
+          "1001": 1
+        },
+        "source": "SYNTHETIC NONQUANTUM"
+      }
+    }
+  ]
+}
